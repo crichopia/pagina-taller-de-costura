@@ -133,3 +133,57 @@ th {
         grid-template-columns: 1fr;
     }
 }
+
+.datos-contacto p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.fila-medida {
+    display: grid;
+    grid-template-columns: 2fr 1fr 90px auto;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.fila-medida input,
+.fila-medida select {
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.btn-secundario {
+    background: #334155;
+    margin-right: 8px;
+}
+
+.botones-acciones {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.botones-acciones button {
+    margin-top: 0;
+}
+
+.fila-medida .btn-eliminar {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.form-eliminar-medida {
+    display: inline;
+}
+
+@media (max-width: 720px) {
+    .fila-medida {
+        grid-template-columns: 1fr;
+    }
+
+    .botones-acciones {
+        justify-content: center;
+    }
+}

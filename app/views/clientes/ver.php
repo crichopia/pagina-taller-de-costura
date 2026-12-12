@@ -4,26 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ficha de <?= htmlspecialchars($cliente['nombre'], ENT_QUOTES, 'UTF-8') ?> - Taller de Costura</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 24px; background: #f6f7f9; color: #222; }
-        .contenedor { max-width: 1000px; margin: 0 auto; }
-        .barra-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .barra-nav a { text-decoration: none; padding: 8px 14px; background: #1f2937; color: #fff; border-radius: 6px; font-size: 14px; }
-        .panel { background: #fff; padding: 18px; border-radius: 8px; border: 1px solid #e5e7eb; margin-bottom: 20px; }
-        .datos-contacto p { margin: 6px 0; font-size: 14px; }
-        .fila-medida { display: grid; grid-template-columns: 2fr 1fr 90px auto; gap: 10px; margin-bottom: 10px; align-items: center; }
-        .fila-medida input, .fila-medida select { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
-        button { padding: 10px 16px; background: #0f766e; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        .btn-secundario { background: #334155; margin-right: 8px; }
-        .btn-eliminar { background: #dc2626; padding: 6px 10px; font-size: 12px; }
-        .botones-acciones{ margin-top: 12px; display: flex; justify-content: flex-start; @media (max-width: 720px) { justify-content: center; } }
-        table { width: 100%; border-collapse: collapse; background: #fff; }
-        th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; font-size: 14px; }
-        th { background: #f8fafc; }
-        .alerta-ok { padding: 10px 14px; background: #dcfce7; color: #166534; border-radius: 6px; margin-bottom: 16px; }
-        .alerta-error { padding: 10px 14px; background: #fee2e2; color: #991b1b; border-radius: 6px; margin-bottom: 16px; }
-        @media (max-width: 720px) { .fila-medida { grid-template-columns: 1fr; } }
-    </style>
+    <link rel="stylesheet" href="src/css/style.css">
 </head>
 <body>
 <div class="contenedor">
@@ -97,7 +78,7 @@
                                 <?= htmlspecialchars($m['unidad'], ENT_QUOTES, 'UTF-8') ?>
                             </td>
                             <td>
-                                <form method="POST" action="index.php?modulo=clientes&accion=eliminarMedida" style="display:inline;" onsubmit="return confirm('¿Eliminar esta medida?');">
+                                <form method="POST" action="index.php?modulo=clientes&accion=eliminarMedida" class="form-eliminar-medida" onsubmit="return confirm('¿Eliminar esta medida?');">
                                     <input type="hidden" name="cliente_id" value="<?= (int) $cliente['id'] ?>">
                                     <input type="hidden" name="medida_id" value="<?= (int) $m['id'] ?>">
                                     <button type="submit" class="btn-eliminar">Eliminar</button>

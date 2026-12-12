@@ -1,4 +1,7 @@
 <?php
+$scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/api/index.php'));
+$projectBaseUrl = str_replace('\\', '/', rtrim(dirname($scriptDir), '/\\'));
+$projectBaseUrl = $projectBaseUrl === '' ? '/' : $projectBaseUrl . '/';
 $meses = [
     1  => 'Enero', 2  => 'Febrero', 3  => 'Marzo', 4  => 'Abril',
     5  => 'Mayo', 6  => 'Junio', 7  => 'Julio', 8  => 'Agosto',
@@ -11,7 +14,7 @@ $meses = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Finanzas - Taller de Costura</title>
-    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars($projectBaseUrl, ENT_QUOTES, 'UTF-8') ?>src/css/styles.css">
 </head>
 <body>
 <div class="contenedor">

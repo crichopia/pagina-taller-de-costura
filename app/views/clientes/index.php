@@ -1,10 +1,15 @@
+<?php
+$scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/api/index.php'));
+$projectBaseUrl = str_replace('\\', '/', rtrim(dirname($scriptDir), '/\\'));
+$projectBaseUrl = $projectBaseUrl === '' ? '/' : $projectBaseUrl . '/';
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fichas de Clientes - Taller de Costura</title>
-    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars($projectBaseUrl, ENT_QUOTES, 'UTF-8') ?>src/css/style.css">
 </head>
 <body>
 <div class="contenedor">

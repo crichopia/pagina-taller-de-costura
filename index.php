@@ -2,9 +2,8 @@
 // Cargar Composer desde la raíz del proyecto.
 require_once __DIR__ . '/vendor/autoload.php';
 
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
-$dotenv->load();
-// Enrutador principal (Front Controller).
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__, null, false);
+$dotenv->safeLoad();// Enrutador principal (Front Controller).
 // public/index.php (Ejemplo básico de enrutamiento)
 $modulo = $_GET['modulo'] ?? 'finanzas';
 $accion = $_GET['accion'] ?? 'index';

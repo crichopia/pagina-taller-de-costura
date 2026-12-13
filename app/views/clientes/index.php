@@ -3,14 +3,9 @@ $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/api/ind
 $projectBaseUrl = str_replace('\\', '/', rtrim(dirname($scriptDir), '/\\'));
 $projectBaseUrl = $projectBaseUrl === '' ? '/' : $projectBaseUrl . '/';
 ?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fichas de Clientes - Taller de Costura</title>
-    <link rel="stylesheet" href="<?= htmlspecialchars($projectBaseUrl, ENT_QUOTES, 'UTF-8') ?>src/css/style.css">
-</head>
+
+<title>Fichas de Clientes - Taller de Costura</title>
+<?php require __DIR__ . '/../layouts/header.php'; ?>
 <body>
 <div class="contenedor">
     <div class="barra-nav">
@@ -79,13 +74,17 @@ $projectBaseUrl = $projectBaseUrl === '' ? '/' : $projectBaseUrl . '/';
                             <td><?= (int) $c['total_medidas'] ?></td>
                             <td>
                                 <a class="btn-ver" href="index.php?modulo=clientes&accion=ver&id=<?= (int) $c['id'] ?>">
-                                    Ver ficha y medidas
+                                    <i class="fa-regular fa-newspaper"></i> 
+                                    <span class="btn-text">Ver ficha y medidas</span>
                                 </a>
                             </td>
                             <td>
                                 <form method="POST" action="index.php?modulo=clientes&accion=eliminarCliente" onsubmit="return confirm('¿Está seguro de eliminar este cliente? Esta acción no se puede deshacer.');">
                                     <input type="hidden" name="cliente_id" value="<?= (int) $c['id'] ?>">
-                                    <button type="submit" class="btn-eliminar">Eliminar</button>
+                                    <button type="submit" class="btn-eliminar">
+                                        <i class="fa-solid fa-trash"></i> 
+                                        <span class="btn-text">Eliminar</span>
+                                    </button>
                                 </form>
                             </td>
                         </tr>

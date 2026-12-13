@@ -117,7 +117,7 @@ $moduloActual = $_GET['modulo'] ?? 'finanzas';
 </style>
 
 <button type="button" class="btn-menu-toggle" id="btnAbrirMenu" aria-controls="sidebarDrawer" aria-expanded="false">
-    &#9776; <span id="texto-boton">Módulos</span>
+    <i class="fa-solid fa-bars"></i> <span id="texto-boton">Módulos</span>
 </button>
 
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>

@@ -3,20 +3,17 @@ $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/api/ind
 $projectBaseUrl = str_replace('\\', '/', rtrim(dirname($scriptDir), '/\\'));
 $projectBaseUrl = $projectBaseUrl === '' ? '/' : $projectBaseUrl . '/';
 ?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ficha de <?= htmlspecialchars($cliente['nombre'], ENT_QUOTES, 'UTF-8') ?> - Taller de Costura</title>
-    <link rel="stylesheet" href="<?= htmlspecialchars($projectBaseUrl, ENT_QUOTES, 'UTF-8') ?>src/css/style.css">
-</head>
+<?php require __DIR__ . '/../layouts/header.php'; ?>
+<title>Ficha de <?= htmlspecialchars($cliente['nombre'], ENT_QUOTES, 'UTF-8') ?> - Taller de Costura</title>
 <body>
 <div class="contenedor">
     <div class="barra-nav">
         <h1>Ficha de Cliente</h1>
         <div>
-            <a href="index.php?modulo=clientes&accion=index">Volver a clientes</a>
+            <a href="index.php?modulo=clientes&accion=index">
+                <i class="fa-solid fa-arrow-left"></i> 
+                <span class="btn-text">Volver a clientes</span>
+            </a>
         </div>
     </div>
 
@@ -86,7 +83,10 @@ $projectBaseUrl = $projectBaseUrl === '' ? '/' : $projectBaseUrl . '/';
                                 <form method="POST" action="index.php?modulo=clientes&accion=eliminarMedida" class="form-eliminar-medida" onsubmit="return confirm('¿Eliminar esta medida?');">
                                     <input type="hidden" name="cliente_id" value="<?= (int) $cliente['id'] ?>">
                                     <input type="hidden" name="medida_id" value="<?= (int) $m['id'] ?>">
-                                    <button type="submit" class="btn-eliminar">Eliminar</button>
+                                    <button type="submit" class="btn-eliminar">
+                                        <i class="fa-solid fa-trash"></i> 
+                                        <span class="btn-text">Eliminar</span>
+                                    </button>
                                 </form>
                             </td>
                         </tr>

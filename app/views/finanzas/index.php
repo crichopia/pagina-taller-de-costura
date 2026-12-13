@@ -8,15 +8,9 @@ $meses = [
     9  => 'Septiembre', 10 => 'Octubre', 11 => 'Noviembre', 12 => 'Diciembre'
 ];
 ?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finanzas - Taller de Costura</title>
-    <link rel="stylesheet" href="<?= htmlspecialchars($projectBaseUrl, ENT_QUOTES, 'UTF-8') ?>src/css/styles.css">
-</head>
-<body>
+<title>Finanzas - Taller de Costura</title>
+<?php require __DIR__ . '/../layouts/header.php'; ?>
+<body class="vista-finanzas">
 <div class="contenedor">
     <div class="barra-nav">
         <h1>Módulo de Finanzas</h1>

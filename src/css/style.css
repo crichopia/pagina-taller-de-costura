@@ -32,18 +32,47 @@ body {
     gap: 12px;
 }
 
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.tarjeta {
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.tarjeta small {
+    color: #6b7280;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.tarjeta strong {
+    font-size: 22px;
+}
+
 .panel {
     background: #fff;
     padding: 18px;
     border-radius: 8px;
     border: 1px solid #e5e7eb;
     margin-bottom: 20px;
+    overflow-x: auto;
 }
 
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+}
+
+.vista-finanzas .form-grid {
+    grid-template-columns: repeat(3, 1fr);
 }
 
 .campo {
@@ -62,11 +91,20 @@ body {
 }
 
 .campo input,
-.campo textarea {
+.campo textarea,
+.campo select {
     padding: 8px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     font-family: inherit;
+}
+
+.preview-conversion {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #f1f5f9;
+    border-radius: 6px;
+    font-size: 14px;
 }
 
 button {
@@ -80,8 +118,13 @@ button {
     font-weight: bold;
 }
 
-.btn-eliminar {
-    background: #dc2626;
+#anio {
+    width: 90px;
+    padding: 6px;
+}
+
+.filtro-mes button {
+    margin-top: 0;
 }
 
 table {
@@ -104,54 +147,16 @@ th {
 
 .btn-ver {
     display: inline-block;
-    padding: 6px 10px;
+    padding: 10px 16px;
     background: #2563eb;
     color: #fff;
     text-decoration: none;
     border-radius: 5px;
-    font-size: 13px;
+    font-size: 15px;
 }
 
-.alerta-ok {
-    padding: 10px 14px;
-    background: #dcfce7;
-    color: #166534;
-    border-radius: 6px;
-    margin-bottom: 16px;
-}
-
-.alerta-error {
-    padding: 10px 14px;
-    background: #fee2e2;
-    color: #991b1b;
-    border-radius: 6px;
-    margin-bottom: 16px;
-}
-
-@media (max-width: 720px) {
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.datos-contacto p {
-    margin: 6px 0;
-    font-size: 14px;
-}
-
-.fila-medida {
-    display: grid;
-    grid-template-columns: 2fr 1fr 90px auto;
-    gap: 10px;
-    margin-bottom: 10px;
-    align-items: center;
-}
-
-.fila-medida input,
-.fila-medida select {
-    padding: 8px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
+.btn-eliminar {
+    background: #dc2626;
 }
 
 .btn-secundario {
@@ -178,12 +183,77 @@ th {
     display: inline;
 }
 
+.badge-ingreso {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.badge-gasto {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.alerta-ok {
+    padding: 10px 14px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.alerta-error {
+    padding: 10px 14px;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.filtro-mes {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.datos-contacto p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.fila-medida {
+    display: grid;
+    grid-template-columns: 2fr 1fr 90px auto;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.fila-medida input,
+.fila-medida select {
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
 @media (max-width: 720px) {
+    .tarjetas,
+    .form-grid,
     .fila-medida {
+        grid-template-columns: 1fr;
+    }
+
+    .vista-finanzas .form-grid {
         grid-template-columns: 1fr;
     }
 
     .botones-acciones {
         justify-content: center;
+    }
+}
+.btn-text{
+    display: inline-block;
+    @media (max-width: 720px) {
+        display: none;
     }
 }

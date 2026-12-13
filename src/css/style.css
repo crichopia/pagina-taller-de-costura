@@ -257,3 +257,76 @@ th {
         display: none;
     }
 }
+
+.vista-pedidos .contenedor {
+    max-width: 1120px;
+}
+
+.vista-pedidos .form-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.vista-pedidos button {
+    margin-top: 0;
+    padding: 9px 14px;
+}
+
+.vista-pedidos .btn-guardar-form {
+    margin-top: 14px;
+    padding: 10px 18px;
+}
+
+.vista-pedidos .btn-actualizar {
+    background: #2563eb;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.vista-pedidos th,
+.vista-pedidos td {
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.vista-pedidos .filtro-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.vista-pedidos .filtro-bar select {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.vista-pedidos .inline-control {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.vista-pedidos .inline-control select,
+.vista-pedidos .inline-control input {
+    padding: 5px 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.vista-pedidos .inline-control input[type="number"] {
+    width: 82px;
+}
+
+@media (max-width: 780px) {
+    .vista-pedidos .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tabla-scroll {
+    overflow-x: auto;
+}

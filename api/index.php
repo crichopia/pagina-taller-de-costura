@@ -20,6 +20,10 @@ switch ($modulo) {
         require_once $rootDir . '/app/controllers/ClientesController.php';
         $controller = new ClientesController();
         break;
+    case 'pedidos':
+        require_once $rootDir . '/app/controllers/PedidosController.php';
+        $controller = new PedidosController();
+        break;
     default:
         http_response_code(404);
         die("Módulo no encontrado");

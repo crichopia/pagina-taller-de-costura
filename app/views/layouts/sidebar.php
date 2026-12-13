@@ -141,8 +141,12 @@ $moduloActual = $_GET['modulo'] ?? 'finanzas';
             <span>Fichas de Clientes</span>
         </a>
 
+        <a href="index.php?modulo=pedidos&accion=index"
+            class="sidebar-link <?= $moduloActual === 'pedidos' ? 'activo' : '' ?>">
+            <span>Pedidos y Arreglos</span>
+        </a>
+
         <span class="sidebar-seccion">Próximos módulos</span>
-        <span class="sidebar-link" style="opacity: 0.5; cursor: default;">Pedidos y Arreglos</span>
         <span class="sidebar-link" style="opacity: 0.5; cursor: default;">Inventario de Telas</span>
     </nav>
 </aside>
